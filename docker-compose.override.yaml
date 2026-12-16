@@ -8,8 +8,8 @@ services:
     image: fcp-pds-web-development
     container_name: fcp-pds-web-development
     ports:
-      - "3000:3000"
-      - "9229:9229"
+      - "127.0.0.1:3023:3023"
+      - "127.0.0.1:9229:9229"
     volumes:
       - ./app:/home/node/app
       - ./package.json:/home/node/package.json
