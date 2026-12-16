@@ -4,6 +4,8 @@
 services:
   fcp-pds-web:
     build:
+      context: .
+      dockerfile: localdev.Dockerfile
       target: development
     image: fcp-pds-web-development
     container_name: fcp-pds-web-test

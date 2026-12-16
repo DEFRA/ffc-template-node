@@ -48,7 +48,7 @@ The application is designed to run in containerised environments, using Docker C
 
 ### Build container image
 
-Container images are built using Docker Compose, with the same images used to run the service with either Docker Compose or Kubernetes.
+Production images are built from `Dockerfile` and used by Kubernetes. Local Compose development and tests build a separate image from `localdev.Dockerfile`.
 
 When using the Docker Compose files in development the local `app` folder will
 be mounted on top of the `app` folder within the Docker container, hiding the CSS files that were generated during the Docker build.  For the site to render correctly locally `npm run build` must be run on the host system.
@@ -71,6 +71,16 @@ Use Docker Compose to run service locally.
 ```
 docker compose up
 ```
+
+### Debug locally
+
+The default development Compose setup runs without the Node.js inspector. To opt in to debugging in a local container, run:
+
+```
+docker compose -f docker-compose.yaml -f docker-compose.override.yaml -f docker-compose.debug.yaml up
+```
+
+The inspector is published on host loopback at port `9229`. The test debugger is also opt-in with `scripts/test --debug`; standard test runs do not start it.
 
 ## Test structure
 
