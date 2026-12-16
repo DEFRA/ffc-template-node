@@ -4,14 +4,12 @@
 services:
   fcp-pds-web:
     build:
-      context: .
-      dockerfile: localdev.Dockerfile
       target: development
     image: fcp-pds-web-development
     container_name: fcp-pds-web-development
-    command: npm run start:watch:container
     ports:
-      - "127.0.0.1:3000:3000"
+      - "3000:3000"
+      - "9229:9229"
     volumes:
       - ./app:/home/node/app
       - ./package.json:/home/node/package.json
