@@ -7,7 +7,7 @@ services:
       target: development
     image: fcp-pds-web-development
     container_name: fcp-pds-web-test
-    command: npm run test
+    command: npm run ci:test
     volumes:
       - ./app:/home/node/app
       - ./test:/home/node/test

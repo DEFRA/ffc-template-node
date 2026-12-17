@@ -8,14 +8,18 @@
   "scripts": {
     "pretest": "npm run test:lint",
     "test": "jest --runInBand --forceExit",
-    "test:watch": "jest --coverage=false --onlyChanged --watch --runInBand",
     "test:lint": "eslint",
     "test:lint:fix": "eslint --fix",
+
+    "ci:test": "jest --runInBand --forceExit",
+    "ci:test:lint": "eslint",
+    "ci:test:lint:fix": "eslint --fix",
+    
     "local:dev": "nodemon --inspect=127.0.0.1 --ext js app/index.js",
     "local:debug": "node --inspect-brk=127.0.0.1 app/index.js",
     "local:test": "jest --onlyChanged --watch",
+    "local:test:watch": "jest --coverage=false --onlyChanged --watch --runInBand",
     "local:test:debug": "node --inspect-brk=127.0.0.1 ./node_modules/jest/bin/jest.js --runInBand --no-cache --watch"
-  
   },
   "author": "Defra",
   "contributors": [],
