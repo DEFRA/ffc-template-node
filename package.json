@@ -11,9 +11,12 @@
     "test:watch": "jest --coverage=false --onlyChanged --watch --runInBand",
     "test:lint": "eslint",
     "test:lint:fix": "eslint --fix",
-    "test:debug": "node --inspect-brk=127.0.0.1 ./node_modules/jest/bin/jest.js --coverage=false --onlyChanged --watch --runInBand --no-cache",
-    "start:watch": "nodemon --inspect=127.0.0.1 --ext js --legacy-watch app/index.js",
-    "start:debug": "nodemon --inspect-brk=127.0.0.1 --ext js --legacy-watch app/index.js"
+    "test:debug": "node ./node_modules/jest/bin/jest.js --coverage=false --onlyChanged --watch --runInBand --no-cache",
+    "start:watch": "node --ext js --legacy-watch app/index.js",
+    "start:debug": "node --ext js --legacy-watch app/index.js",
+    "local:test": "node --inspect-brk=127.0.0.1 ./node_modules/jest/bin/jest.js --coverage=false --onlyChanged --watch --runInBand --no-cache",
+    "local:watch": "nodemon --inspect=127.0.0.1 --ext js --legacy-watch app/index.js",
+    "local:debug": "nodemon --inspect-brk=127.0.0.1 --ext js --legacy-watch app/index.js"
   },
   "author": "Defra",
   "contributors": [],
