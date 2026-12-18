@@ -15,7 +15,7 @@ EXPOSE ${PORT} ${PORT_DEBUG}
 COPY --chown=node:node package*.json ./
 RUN npm install
 COPY --chown=node:node . .
-CMD [ "npm", "run", "start:watch" ]
+CMD [ "node", "app" ]
 
 # Production
 FROM defradigital/node:${PARENT_VERSION} AS production

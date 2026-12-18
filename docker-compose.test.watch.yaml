@@ -1,6 +1,6 @@
 services:
   fcp-pds-web:
     command: >
-      sh -c "npm run test:watch"
+      sh -c "npm run local:test:watch"
     volumes:
       - ./.git:/home/node/.git
